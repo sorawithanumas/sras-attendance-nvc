@@ -32,7 +32,7 @@
 
 1. **Clone Repository (หรือ Download ZIP)**
    ```bash
-   git clone https://github.com/your-username/sras-attendance.git
+   git clone https://github.com/your-username/sras-attendance-nvc.git
    ```
 2. **นำเข้าฐานข้อมูล (Import Database)**
    - สร้าง Database ใหม่ใน `phpMyAdmin` โดยกำหนด Collation เป็น `utf8mb4_unicode_ci` หรือ `utf8mb4_thai_ci`
