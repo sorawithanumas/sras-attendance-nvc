@@ -1,0 +1,4 @@
+/config/database.php
+.vscode/
+*.csv
+/backup-v1/

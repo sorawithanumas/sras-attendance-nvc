@@ -1,0 +1,496 @@
+/* ============================================================
+   ระบบเช็คชื่อกิจกรรมซ่อมเสริม (ภาคฤดูร้อน) — Design System
+   Based on DBTech Brand Identity (SRS Section 8)
+   ============================================================ */
+
+/* ─── CSS Variables (Color Palette) ─── */
+:root {
+    --primary-purple: #6B2D8B;
+    --primary-dark: #4A1A6B;
+    --primary-light: #F3E8FF;
+    --accent-pink: #E91E8C;
+    --accent-gold: #F5A623;
+    --success-green: #22C55E;
+    --bg-page: #F8F9FC;
+    --bg-surface: #FFFFFF;
+    --text-primary: #1E1E2E;
+    --text-secondary: #6B7280;
+    --border-color: #E5E7EB;
+    --gradient-navbar: linear-gradient(135deg, #6B2D8B 0%, #8B3FA8 50%, #A855C7 100%);
+    --gradient-button: linear-gradient(135deg, #6B2D8B, #7C3AED);
+    --shadow-card: 0 4px 20px rgba(107, 45, 139, 0.08);
+    --shadow-card-hover: 0 8px 30px rgba(107, 45, 139, 0.15);
+    --radius-card: 16px;
+    --radius-btn: 12px;
+    --radius-input: 12px;
+    --radius-checkbox: 8px;
+}
+
+/* ─── Base ─── */
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.main-content {
+    padding: 20px 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ─── Navbar ─── */
+#mainNavbar {
+    background: var(--gradient-navbar) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(107, 45, 139, 0.3);
+    padding: 8px 16px;
+    min-height: 56px;
+}
+
+@media (min-width: 992px) {
+    #mainNavbar { min-height: 64px; }
+}
+
+#mainNavbar .navbar-brand img {
+    transition: transform 0.2s;
+}
+#mainNavbar .navbar-brand:hover img {
+    transform: scale(1.05);
+}
+
+#mainNavbar .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+#mainNavbar .nav-link:hover {
+    color: #FFFFFF !important;
+}
+
+/* ─── Cards ─── */
+.card-custom {
+    background: var(--bg-surface);
+    border: none;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+@media (min-width: 768px) {
+    .card-custom { padding: 24px; }
+}
+
+/* ─── Buttons ─── */
+.btn-primary-custom {
+    background: var(--gradient-button);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-btn);
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 16px;
+    min-height: 48px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+}
+
+.btn-primary-custom:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(107, 45, 139, 0.3);
+    color: #fff;
+}
+
+.btn-primary-custom:active {
+    transform: scale(0.98);
+}
+
+@media (min-width: 768px) {
+    .btn-primary-custom { min-height: 44px; padding: 10px 24px; }
+}
+
+.btn-secondary-custom {
+    background: var(--bg-surface);
+    color: var(--primary-purple);
+    border: 2px solid var(--primary-purple);
+    border-radius: var(--radius-btn);
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: all 0.15s;
+}
+.btn-secondary-custom:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.btn-danger-custom {
+    background: var(--accent-pink);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-btn);
+    padding: 10px 24px;
+    font-weight: 600;
+}
+
+/* ─── Custom Checkbox (เช็คชื่อ) ─── */
+.attendance-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 48px;
+    height: 48px;
+    border: 3px solid #D1D5DB;
+    border-radius: var(--radius-checkbox);
+    background: var(--bg-surface);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.attendance-checkbox:checked {
+    background: var(--gradient-button);
+    border-color: var(--primary-purple);
+    animation: checkBounce 0.3s ease;
+}
+
+.attendance-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+@keyframes checkBounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.9); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ─── Form Inputs ─── */
+.form-control-custom {
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-input);
+    padding: 12px 16px;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control-custom:focus {
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 3px rgba(107, 45, 139, 0.15);
+    outline: none;
+}
+
+/* ─── Student Row (Mobile List View) ─── */
+.student-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    gap: 12px;
+    transition: background 0.15s;
+}
+.student-row:last-child { border-bottom: none; }
+.student-row:active { background: var(--primary-light); }
+
+.student-info { flex: 1; min-width: 0; }
+.student-name { font-weight: 500; font-size: 15px; }
+.student-detail { font-size: 13px; color: var(--text-secondary); }
+
+/* ─── Summary Bar (Fixed Bottom) ─── */
+.summary-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    padding: 12px 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.summary-bar .progress {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--border-color);
+}
+
+.summary-bar .progress-bar {
+    background: var(--gradient-button);
+    border-radius: 4px;
+}
+
+/* ─── Toast Notifications ─── */
+.toast-success {
+    border-left: 4px solid var(--success-green);
+    background: #f0fdf4;
+    color: #166534;
+}
+.toast-error {
+    border-left: 4px solid var(--accent-pink);
+    background: #fdf2f8;
+    color: #9d174d;
+}
+
+/* ─── Offline Bar ─── */
+.offline-bar {
+    background: var(--accent-gold);
+    color: #92400e;
+    text-align: center;
+    padding: 8px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 1000;
+}
+
+/* ─── Empty State ─── */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+}
+.empty-state .empty-icon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 16px;
+}
+.empty-state p { font-size: 16px; margin-bottom: 20px; }
+
+/* ─── Badges ─── */
+.badge-pass {
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+.badge-fail {
+    background: #fce7f3;
+    color: #9d174d;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* ─── Token Status ─── */
+.token-active { color: var(--success-green); }
+.token-expired { color: var(--accent-pink); }
+.token-no-expiry { color: var(--accent-gold); }
+
+/* ─── Skeleton Loading ─── */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+    height: 20px;
+}
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ─── Login Page ─── */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-light) 0%, #FFFFFF 100%);
+    padding: 20px;
+}
+
+.login-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 40px 32px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.login-card .logo { max-width: 200px; margin-bottom: 16px; }
+.login-card h1 { font-size: 24px; font-weight: 700; color: var(--primary-purple); margin-bottom: 8px; }
+.login-card .subtitle { color: var(--text-secondary); margin-bottom: 32px; }
+
+/* ─── Zebra Table ─── */
+.table-zebra tbody tr:nth-child(even) {
+    background-color: var(--primary-light);
+}
+
+/* ─── Print Styles ─── */
+@media print {
+    body { background: white; font-size: 11pt; }
+    #mainNavbar, .summary-bar, .btn, .no-print { display: none !important; }
+    .main-content { padding: 0; max-width: none; }
+    @page { size: A4 landscape; margin: 10mm; }
+}
+
+/* ─── Responsive padding ─── */
+@media (max-width: 576px) {
+    .main-content { padding: 16px 12px; }
+    .main-content.has-summary { padding-bottom: 80px; }
+}
+
+/* ─── Mobile Bottom Navigation ─── */
+.bottom-nav {
+    display: none; /* ซ่อนใน Desktop */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05);
+    z-index: 1040;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: env(safe-area-inset-bottom); /* รองรับ iPhone Notch */
+}
+
+.bottom-nav-item {
+    flex: 1;
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 10px 0;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.bottom-nav-item i {
+    font-size: 20px;
+    margin-bottom: 2px;
+    transition: transform 0.2s ease;
+}
+
+.bottom-nav-item:hover, .bottom-nav-item:active {
+    color: var(--primary-purple);
+}
+
+.bottom-nav-item:active i {
+    transform: scale(0.9);
+}
+
+.bottom-nav-item.active {
+    color: var(--primary-purple);
+    font-weight: 700;
+}
+
+.bottom-nav-item.active i {
+    transform: translateY(-2px);
+}
+
+/* แสดงเฉพาะบนมือถือ (น้อยกว่า 992px) */
+@media (max-width: 991.98px) {
+    .bottom-nav {
+        display: flex;
+    }
+    
+    /* ดันเนื้อหาหลักขึ้นไม่ให้โดนบัง */
+    .main-content {
+        padding-bottom: calc(70px + env(safe-area-inset-bottom));
+    }
+    
+    /* ดัน Summary Bar ในหน้าเช็คชื่อขึ้นไปอยู่เหนือ Bottom Nav */
+    .summary-bar, .fixed-summary-bar {
+        bottom: calc(60px + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+/* ─── Session Indicator (Sticky Bar) ─── */
+.session-indicator {
+    z-index: 1020;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.session-morning {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+.session-afternoon {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+@media print {
+    .session-indicator { display: none !important; }
+}
+
+/* ─── Status Pill Buttons (Attendance) ─── */
+.status-pill {
+    width: 70px;
+    flex: 0 0 70px;
+    padding: 5px 0;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+.status-pills {
+    flex-wrap: nowrap;
+    margin-left: auto;
+    width: 304px;
+    flex: 0 0 304px;
+}
+
+/* ให้ inner flex ยืดเต็มความกว้างบน Desktop */
+.student-row > .d-flex {
+    width: 100%;
+}
+
+/* Horizontal Scroll Wrapper */
+.attendance-scroll-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}
+.attendance-scroll-wrapper::-webkit-scrollbar {
+    height: 6px;
+}
+.attendance-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
+/* Mobile: smaller pills */
+@media (max-width: 576px) {
+    .status-pill {
+        width: 58px;
+        flex: 0 0 58px;
+        padding: 4px 0;
+        font-size: 12px;
+    }
+    .status-pills {
+        gap: 4px !important;
+    }
+}
